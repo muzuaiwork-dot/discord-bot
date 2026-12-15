@@ -884,15 +884,15 @@ def create_bot(recycle_requested: asyncio.Event | None = None) -> discord.Client
             or message.is_system()
         ):
             return
-    direct_mention = (
-        f"<@{client.user.id}>" in message.content
-        or f"<@!{client.user.id}>" in message.content
-    )
-
-    if not direct_mention and not message.mention_everyone:
-        return
-
-    trigger = "mention"
+        direct_mention = (
+            f"<@{client.user.id}>" in message.content
+            or f"<@!{client.user.id}>" in message.content
+        )
+    
+        if not direct_mention and not message.mention_everyone:
+            return
+    
+        trigger = "mention"
 
         log.info(
             "Triggered (%s) by %s in guild=%s channel=%s",
