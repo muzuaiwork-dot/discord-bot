@@ -879,7 +879,6 @@ def create_bot(recycle_requested: asyncio.Event | None = None) -> discord.Client
         # or on system messages such as pins, which can reference bot messages.
         if (
             message.author == client.user
-            or message.author.bot
             or message.webhook_id is not None
             or message.is_system()
         ):
